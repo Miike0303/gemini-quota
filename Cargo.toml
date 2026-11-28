@@ -1,0 +1,33 @@
+[package]
+name = "gemini-quota"
+version = "0.1.0"
+edition = "2021"
+description = "Windows tray monitor for Google Antigravity quotas, usage and estimated API cost"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }
+tray-icon = "0.19"
+ureq = { version = "2.12", features = ["json"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+open = "5.3"
+urlencoding = "2.1"
+dirs = "6.0"
+rusqlite = { version = "0.31", features = ["bundled"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Security_Credentials",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+    "Wdk_System_Threading",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
